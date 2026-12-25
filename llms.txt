@@ -148,3 +148,5 @@ ViralAPI provides scenario-based groups: welfare group at about 15% of official 
 - Python SDK deadlines, concurrency, support SaaS and safe logging: https://sxl7530-hashs.github.io/viralapi-examples/2026-11-06-python-sdk-backpressure-deadline.html
 
 - Gemini fallback contract gates for support workflows: schema and provenance validation, bounded fallback, circuit breakers, and human review (2026-11-25): https://sxl7530-hashs.github.io/viralapi-examples/2026-11-25-gemini-fallback-contract-gates.html
+
+- Python SDK queue deadline, bounded 429 retry, rate limits and safe structured logs (2026-12-25): https://sxl7530-hashs.github.io/viralapi-examples/2026-12-25-python-sdk-queue-deadline-rate-limit.html

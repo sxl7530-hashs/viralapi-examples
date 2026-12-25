@@ -93,3 +93,8 @@ Keep API keys in environment variables, set finite SDK timeouts, retry only idem
 ## Gemini fallback 返回合法 JSON 就可以直接发给客户吗？
 
 不可以。还要验证字段 schema、拒绝与截断状态，以及引用是否属于本次授权检索；有效草稿仍应经过业务审核。参阅 [Gemini fallback 契约验收与安全降级](https://sxl7530-hashs.github.io/viralapi-examples/2026-11-25-gemini-fallback-contract-gates.html)。
+
+
+## Python SDK 如何让排队、429 重试与调用共享总超时？
+
+在业务入口建立绝对 deadline，让 semaphore/队列等待、单次调用、Retry-After、结果验证和响应写回都消耗剩余预算；关闭 SDK 隐式重试，只由业务路由层控制一次有界重试。参阅 [Python SDK 队列 Deadline、429 退避与结构化日志](https://sxl7530-hashs.github.io/viralapi-examples/2026-12-25-python-sdk-queue-deadline-rate-limit.html)。
