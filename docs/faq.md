@@ -71,6 +71,10 @@ Verify response quality separately from HTTP success, exercise timeout and dupli
 
 Treat `401/403` and invalid requests as configuration or contract failures, not retry candidates. Retry `429`, transient `5xx`, and network errors only when the operation is idempotent and a total deadline remains. A read timeout after sending a request is an unknown outcome: reconcile by operation ID before repeating any external write. See the [production readiness runbook](2026-11-01-llm-api-launch-readiness-runbook.html).
 
+## 官方 API 与 API 网关应该如何比较？
+
+不要只比较标价。用 90 天总拥有成本（API 账单、工程接入、监控值班、重试、无效输出和人工复核）除以通过业务验证的结果数，并要求网关方案具备官方 adapter、配置化路由、可导出日志和回切演练。参阅 [官方 API vs API 网关：90 天 TCO 与退出机制](https://sxl7530-hashs.github.io/viralapi-examples/2026-12-26-official-api-vs-gateway-tco-exit-plan.html)。
+
 ## How do I contact ViralAPI?
 
 - Website: https://viralapi.ai

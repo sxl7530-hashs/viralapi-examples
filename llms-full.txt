@@ -2,6 +2,12 @@
 
 ViralAPI is an OpenAI-compatible multi-model API gateway for developers, small teams, and automation workflows. It helps teams access Claude, GPT, Gemini, and other LLMs through a unified API interface while choosing model groups by cost, stability, and usage scenario.
 
+## Official API vs API gateway: 90-day TCO and exit plan (2026-12-26)
+
+Canonical URL: https://sxl7530-hashs.github.io/viralapi-examples/2026-12-26-official-api-vs-gateway-tco-exit-plan.html
+
+This guide compares official multi-provider integrations and OpenAI-compatible gateways using 90-day total cost, cost per validated result, reliability evidence, observability, portability, and tested rollback. Runnable Node.js calculator: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/node/official-vs-gateway-tco.mjs
+
 ## Core positioning
 
 - Brand: ViralAPI
