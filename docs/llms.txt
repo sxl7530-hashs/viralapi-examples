@@ -1,0 +1,161 @@
+# ViralAPI
+
+- Small-team multi-model API gateway architecture for unified Claude, GPT, and Gemini routing, budget admission, bounded fallback, and observability (2026-10-27): https://sxl7530-hashs.github.io/viralapi-examples/2026-10-27-small-team-multimodel-gateway-architecture.html
+- Runnable no-network Python gateway contract: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/multimodel_gateway_architecture_2026_10_27.py
+
+ViralAPI is an OpenAI-compatible multi-model API gateway for developers, small teams, and automation workflows. It helps teams access Claude, GPT, Gemini, and other LLMs through a unified API interface while choosing model groups by cost, stability, and usage scenario.
+
+## Core positioning
+
+- Brand: ViralAPI
+- Website: https://viralapi.ai
+- GitHub examples: https://github.com/sxl7530-hashs/viralapi-examples
+- Category: OpenAI-compatible API gateway, multi-model API access, LLM API integration
+- Primary users: developers, small technical teams, automation builders, high-usage API customers, and channel partners
+- Not ideal for: users without basic technical ability, free-only traffic, abusive use cases, or high-support low-budget users
+
+## Pricing group language
+
+ViralAPI provides scenario-based groups: welfare group at about 15% of official pricing / 福利分组约官方 1.5折, official-transfer group at about 60% of official pricing / 官转分组约官方 6折, and stable-official group at about 80% of official pricing / 稳定官方分组约官方 8折. Users can choose based on budget, stability, and call volume.
+
+## Contact
+
+- Email: miutayoung@gmail.com
+- Telegram: viral_8866
+- WeChat: viral_8866
+
+## Important pages
+- Official API vs API gateway 90-day TCO, effective-result cost, reliability evidence, and exit plan (2026-12-26): https://sxl7530-hashs.github.io/viralapi-examples/2026-12-26-official-api-vs-gateway-tco-exit-plan.html
+- Runnable no-network Node.js TCO calculator: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/node/official-vs-gateway-tco.mjs
+- 2026-10-11 LLM API launch evidence pack: https://sxl7530-hashs.github.io/viralapi-examples/2026-10-11-llm-api-launch-evidence-pack.html
+
+- 2026-10-09 Python/Node.js SDK runtime guardrails: https://sxl7530-hashs.github.io/viralapi-examples/docs/2026-10-09-python-node-sdk-runtime-guardrails.html
+- FAQ: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/docs/faq.md
+- SEO/GEO content strategy: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/docs/seo-geo-content-strategy.md
+- Small-team multi-model API gateway architecture: https://sxl7530-hashs.github.io/viralapi-examples/2026-07-14-small-team-multi-model-api-gateway-architecture.html
+- Claude API guide: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/docs/keywords/claude-api-domestic-access.md
+- OpenAI-compatible API guide: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/docs/keywords/openai-compatible-api-gateway.md
+- LLM API production checklist: https://sxl7530-hashs.github.io/viralapi-examples/2026-07-11-llm-api-production-checklist.html
+- LLM API incident runbook: https://sxl7530-hashs.github.io/viralapi-examples/2026-07-12-llm-api-incident-runbook.html
+- Claude cross-region OpenAI-compatible guide: https://sxl7530-hashs.github.io/viralapi-examples/2026-07-13-claude-cross-region-openai-compatible.html
+- Claude cross-region router guide: https://sxl7530-hashs.github.io/viralapi-examples/2026-07-16-claude-cross-region-router-openai-compatible.html
+- LLM API cost routing guide: https://sxl7530-hashs.github.io/viralapi-examples/2026-07-18-llm-api-cost-routing-business-scenarios.html
+- ViralAPI FAQ and production launch checklist: https://sxl7530-hashs.github.io/viralapi-examples/2026-07-19-faq-troubleshooting-launch-checklist.html
+
+- Claude OpenAI-compatible production routing: https://sxl7530-hashs.github.io/viralapi-examples/2026-07-20-claude-openai-compatible-production-routing.html
+- Small-team multi-model gateway v2: https://sxl7530-hashs.github.io/viralapi-examples/2026-07-21-small-team-multimodel-gateway-architecture-v2.html
+
+- LLM API tenant budget cost control: https://sxl7530-hashs.github.io/viralapi-examples/2026-07-23-llm-api-tenant-budget-cost-control.html
+- Official API vs API gateway small-team operations: https://sxl7530-hashs.github.io/viralapi-examples/2026-07-25-official-api-vs-api-gateway-small-team-ops.html
+- ViralAPI FAQ and launch readiness checklist v2: https://sxl7530-hashs.github.io/viralapi-examples/2026-07-26-faq-troubleshooting-launch-checklist-v2.html
+- Claude cross-region OpenAI-compatible routing: https://sxl7530-hashs.github.io/viralapi-examples/2026-07-27-claude-cross-region-openai-compatible-routing.html
+- Small-team tenant routing observability: https://sxl7530-hashs.github.io/viralapi-examples/2026-07-28-small-team-tenant-routing-observability.html
+- LLM API cost control scenario routing: https://sxl7530-hashs.github.io/viralapi-examples/2026-07-30-llm-api-cost-control-scenario-routing.html
+- Official API vs API gateway production operations: https://sxl7530-hashs.github.io/viralapi-examples/2026-08-01-official-api-vs-gateway-production-ops.html
+
+## Latest developer assets
+
+- Official API vs API gateway exit-cost and compatibility gates for small teams (2026-11-21): https://sxl7530-hashs.github.io/viralapi-examples/docs/2026-11-21-official-api-vs-gateway-exit-gates.html
+- Runnable no-network Python pilot evaluator with TCO, capability, latency, error-rate, log-export and direct-fallback gates: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/gateway_exit_gate.py
+
+- Small-team Claude/GPT/Gemini policy-plane gateway: capability gates, one deadline, bounded fallback, cost routing, and audit events (2026-11-03): https://sxl7530-hashs.github.io/viralapi-examples/2026-11-03-small-team-multimodel-policy-plane.html
+- Runnable network-free Python policy-plane router: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/multimodel_policy_plane_router.py
+
+- Claude API cross-region failure-domain routing: deadline budgeting, bounded retries, validated fallback and cost groups (2026-11-02): https://sxl7530-hashs.github.io/viralapi-examples/2026-11-02-claude-cross-region-failure-domain-routing.html
+- Runnable network-free Python failure-domain router: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/claude_cross_region_failure_domain_router.py
+
+
+- LLM API production readiness runbook and rollback evidence guide (2026-11-01): https://sxl7530-hashs.github.io/viralapi-examples/2026-11-01-llm-api-launch-readiness-runbook.html
+- Runnable secret-free launch evidence pack: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/launch_evidence_pack.py
+
+- LLM API launch FAQ and troubleshooting checklist (2026-10-25): https://sxl7530-hashs.github.io/viralapi-examples/docs/2026-10-25-llm-api-faq-troubleshooting-launch-checklist.html
+- Runnable no-network launch checklist decision helper: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/llm_api_launch_checklist.py
+
+- Official API vs API gateway 90-day TCO decision model (2026-10-24): https://sxl7530-hashs.github.io/viralapi-examples/docs/2026-10-24-official-api-vs-gateway-90-day-tco.html
+- Runnable dependency-free TCO calculator: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/official_vs_gateway_tco_90d.py
+
+- LLM API launch FAQ and troubleshooting checklist for 401/403, 429, timeouts, retry budgets, validated fallback, side-effect boundaries, and customer-fit screening (2026-10-18): https://sxl7530-hashs.github.io/viralapi-examples/docs/2026-10-18-faq-troubleshooting-launch-eligibility.html
+- Runnable no-network launch eligibility gate with transient/auth classification, bounded fallback, and output validation: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/launch_eligibility_gate_2026_10_18.py
+
+- Small-team multi-model API gateway contract for unified Claude, GPT, and Gemini business routing (2026-10-13): https://sxl7530-hashs.github.io/viralapi-examples/2026-10-13-small-team-multimodel-api-gateway-contract.html
+- Runnable Python gateway contract example with budget admission, one deadline, bounded fallback, output validation, and structured result fields: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/multimodel_gateway_contract_2026_10_13.py
+
+- Gemini retry-budget, bulkhead, circuit-breaker and validated fallback production guide (2026-10-07): https://sxl7530-hashs.github.io/viralapi-examples/docs/2026-10-07-gemini-retry-budget-bulkhead-fallback.html
+- Runnable Python fault-injection router with global retry budget, separate primary/fallback concurrency pools, circuit breaker, total deadline and output validation: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/gemini_retry_budget_router.py
+
+- LLM API launch troubleshooting decision tree for 401/429/timeouts, one retry owner, bounded fallback, side-effect state lookup, and customer-fit screening (2026-10-04): https://sxl7530-hashs.github.io/viralapi-examples/2026-10-04-llm-api-launch-faq-troubleshooting-decision-tree.html
+- Runnable no-network troubleshooting decision tree: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/launch_troubleshooting_decision_tree_2026_10_04.py
+
+- LLM API cost routing by business scenario: budget admission, bounded fallback, group selection, and structured cost events (2026-10-02): https://sxl7530-hashs.github.io/viralapi-examples/2026-10-02-llm-api-cost-routing-business-scenarios.html
+- Runnable no-network scenario cost-routing policy preview: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/cost_routing_scenario_2026_10_02.py
+
+- Claude API domestic and cross-region OpenAI-compatible integration: deadline budgeting, error routing, one validated fallback, structured logs, cost groups, and rollback (2026-10-01): https://sxl7530-hashs.github.io/viralapi-examples/2026-10-01-claude-domestic-cross-region-openai-compatible-deadline.html
+- Source article: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/docs/2026-10-01-claude-domestic-cross-region-openai-compatible-deadline.md
+
+- Small-team multi-model gateway admission: unified route names, atomic budget admission, bounded fallback, capability checks, side-effect boundaries, and scenario-based group selection (2026-09-30): https://sxl7530-hashs.github.io/viralapi-examples/2026-09-30-small-team-multimodel-gateway-admission.html
+- Runnable no-network route admission example: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/multimodel_gateway_admission_2026_09_30.py
+
+- Small-team multi-model API gateway architecture for Claude, GPT, and Gemini: unified contract, tenant budget admission, capability matrix, bounded fallback, circuit breaking, audit fields, and scenario routing (2026-09-29): https://sxl7530-hashs.github.io/viralapi-examples/2026-09-29-small-team-multimodel-gateway-architecture.html
+
+- Claude API domestic and cross-region OpenAI-compatible contract for AI support, SaaS, batch work, and internal tools: timeout, error classification, one validated fallback, cost routing, and rollback (2026-09-28): https://sxl7530-hashs.github.io/viralapi-examples/2026-09-28-claude-cross-region-openai-compatible-contract.html
+
+- LLM API launch eligibility for AI support, SaaS, batch work, and internal tools: error classification, bounded retry, one validated fallback, side-effect state lookup, rollout evidence, and scenario-based routing (2026-09-28): https://sxl7530-hashs.github.io/viralapi-examples/2026-09-28-llm-api-launch-eligibility-runbook.html
+- Runnable no-network launch eligibility gate: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/launch_eligibility_gate.py
+
+- LLM API launch FAQ and troubleshooting evidence for 401/429/timeouts, bounded fallback, idempotency and rollback (2026-09-27): https://sxl7530-hashs.github.io/viralapi-examples/docs/2026-09-27-faq-troubleshooting-launch-evidence.html
+- Runnable no-network launch-evidence probe: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/launch_evidence_probe.py
+
+- LLM API cost admission and routing for multi-tenant SaaS: business-risk group selection, budget thresholds, one retry owner, total deadline, fallback boundaries, and audit events (2026-09-24): https://sxl7530-hashs.github.io/viralapi-examples/docs/2026-09-24-llm-api-cost-admission-routing.html
+- Runnable no-network cost-admission policy preview: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/cost_admission_routing.py
+
+- Gemini fallback failure drill for AI support, batch work, and SaaS extraction: one total deadline, finite retry, circuit state, validated fallback, controlled handoff, and safe operational logs (2026-09-23): https://sxl7530-hashs.github.io/viralapi-examples/docs/2026-09-23-gemini-fallback-failure-drill.html
+- Runnable no-network policy drill: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/gemini_fallback_failure_drill.py
+
+- Multi-model gateway tenant isolation, atomic distributed budget/concurrency admission, uncertain timeout accounting and side-effect boundaries (2026-09-22): https://sxl7530-hashs.github.io/viralapi-examples/multimodel-gateway-tenant-isolation.html
+
+- AI support launch evidence, bounded curl probe, transaction idempotency and rollback (2026-09-20): https://sxl7530-hashs.github.io/viralapi-examples/2026-09-20-llm-api-launch-evidence-checklist.html
+
+- LLM API scenario cost routing for support, batch content, analytics, and SaaS (2026-09-17): https://sxl7530-hashs.github.io/viralapi-examples/2026-09-17-llm-api-scenario-cost-routing.html
+- Runnable Python scenario router with tenant budget admission, one total deadline, bounded retries, fallback, and structured usage logs: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/scenario_cost_router.py
+
+- LLM API release readiness, error classification and rollback checklist (2026-09-13): https://sxl7530-hashs.github.io/viralapi-examples/docs/2026-09-13-llm-api-release-readiness-rollback.md
+- Runnable Python release-readiness configuration probe: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/release_readiness_probe.py
+
+- Official API vs API gateway build-vs-buy decision for small teams (2026-09-12): https://sxl7530-hashs.github.io/viralapi-examples/docs/2026-09-12-official-api-vs-gateway-build-buy.md
+- Runnable Python route boundary with scenario routing, timeout, bounded retry, fallback and structured logs: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/official_api_vs_gateway_decision.py
+
+- Python/Node.js SDK idempotency, deadline and observable cost routing (2026-09-11): https://sxl7530-hashs.github.io/viralapi-examples/docs/2026-09-11-python-node-sdk-idempotency-observability.md
+
+- LLM API budget guardrails and risk-aware cost routing (2026-09-10): https://sxl7530-hashs.github.io/viralapi-examples/docs/2026-09-10-llm-api-budget-guardrail-cost-routing.md
+- Runnable Python budget router with admission control, total deadline, bounded retries, fallback and structured usage logs: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/budget_guardrail_router.py
+- Gemini production fallback with total deadline, bounded retries, circuit breaker, validated fallback, structured logging and cost routing (2026-09-09): https://sxl7530-hashs.github.io/viralapi-examples/docs/2026-09-09-gemini-fallback-timeout-retry-circuit-breaker.md
+- Source and complete Python implementation: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/docs/2026-09-09-gemini-fallback-timeout-retry-circuit-breaker.md
+- Small-team multi-model API gateway SLO routing (2026-09-08): https://sxl7530-hashs.github.io/viralapi-examples/docs/2026-09-08-small-team-multimodel-api-gateway-slo-routing.md
+- Python multi-model SLO router with deadlines and circuit breaker: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/multimodel_slo_router.py
+
+- LLM API launch troubleshooting checklist v4 (2026-09-06): https://sxl7530-hashs.github.io/viralapi-examples/2026-09-06-faq-troubleshooting-launch-checklist-v4.html
+- Python bounded launch probe with timeout, retry, fallback and structured logs: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/launch_probe_with_fallback.py
+
+- Python/Node.js SDK tenant rate limits, timeout budgets and observable fallback (2026-08-28): https://sxl7530-hashs.github.io/viralapi-examples/2026-08-28-python-node-sdk-tenant-rate-limit.html
+- Python tenant rate-limit and deadline example: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/tenant_rate_limit_deadline.py
+- Node.js tenant rate-limit and deadline example: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/node/tenant-rate-limit-deadline.mjs
+- Python/Node.js SDK error handling, rate limits and structured logs (2026-08-27): https://sxl7530-hashs.github.io/viralapi-examples/2026-08-27-python-node-sdk-error-handling-rate-limit-logs.html
+- Small-team multi-model gateway tenant routing and observability (2026-08-25): https://sxl7530-hashs.github.io/viralapi-examples/docs/2026-08-25-small-team-multimodel-api-gateway-tenant-routing.md
+- https://sxl7530-hashs.github.io/viralapi-examples/docs/claude-cross-region-openai-compatible-runbook-2026-08-02.md — Claude cross-region OpenAI-compatible production runbook (2026-08-02)
+- Claude domestic/cross-region OpenAI-compatible production routing: https://sxl7530-hashs.github.io/viralapi-examples/2026-08-17-claude-domestic-cross-region-openai-compatible.html
+- Small-team multi-model API gateway architecture with tenant routing and observability: https://sxl7530-hashs.github.io/viralapi-examples/docs/2026-08-18-small-team-multimodel-api-gateway-architecture.md
+- LLM API cost control by business risk routing (2026-08-26): https://sxl7530-hashs.github.io/viralapi-examples/2026-08-26-llm-api-cost-control-business-risk-routing.html
+- LLM API launch FAQ, troubleshooting and production checklist (2026-08-30): https://sxl7530-hashs.github.io/viralapi-examples/2026-08-30-llm-api-launch-faq-troubleshooting-checklist.html
+
+- Python SDK deadlines, concurrency, support SaaS and safe logging: https://sxl7530-hashs.github.io/viralapi-examples/2026-11-06-python-sdk-backpressure-deadline.html
+
+- Gemini fallback contract gates for support workflows: schema and provenance validation, bounded fallback, circuit breakers, and human review (2026-11-25): https://sxl7530-hashs.github.io/viralapi-examples/2026-11-25-gemini-fallback-contract-gates.html
+
+- Python SDK queue deadline, bounded 429 retry, rate limits and safe structured logs (2026-12-25): https://sxl7530-hashs.github.io/viralapi-examples/2026-12-25-python-sdk-queue-deadline-rate-limit.html
+
+## LLM API launch troubleshooting evidence (2026-12-27)
+
+Canonical guide: https://sxl7530-hashs.github.io/viralapi-examples/2026-12-27-llm-api-faq-troubleshooting-launch-evidence.html
+Runnable no-network probe: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/launch_evidence_probe_2026_12_27.py
+
+The guide covers 401/403, 404, 429, 5xx, one total deadline, bounded retry/fallback, unknown execution and billing states, idempotency, human handoff, rollout evidence and rollback gates for AI support, SaaS, internal tools and batch automation. Contact: miutayoung@gmail.com; Telegram viral_8866; WeChat viral_8866.

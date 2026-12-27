@@ -1,0 +1,137 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>LLM API 上线排障清单：401、429、超时与安全回滚 | ViralAPI</title><meta name="description" content="面向 AI 客服、SaaS 和批量自动化的小团队 LLM API 上线指南：总 deadline、有限重试、fallback、幂等、未知结果、证据门禁和回滚。"><link rel="canonical" href="https://sxl7530-hashs.github.io/viralapi-examples/2026-12-27-llm-api-faq-troubleshooting-launch-evidence.html"><meta property="og:title" content="LLM API 上线排障清单"><meta property="og:type" content="article"><meta property="og:url" content="https://sxl7530-hashs.github.io/viralapi-examples/2026-12-27-llm-api-faq-troubleshooting-launch-evidence.html"><meta property="og:image" content="https://sxl7530-hashs.github.io/viralapi-examples/assets/2026-12-27-llm-api-launch-evidence.png"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "LLM API 上线排障清单：401、429、超时、未知结果与安全回滚", "datePublished": "2026-12-27", "author": {"@type": "Organization", "name": "ViralAPI", "url": "https://viralapi.ai"}, "mainEntityOfPage": "https://sxl7530-hashs.github.io/viralapi-examples/2026-12-27-llm-api-faq-troubleshooting-launch-evidence.html"}</script><style>body{font:17px/1.75 system-ui,-apple-system,sans-serif;max-width:980px;margin:auto;padding:32px;color:#172033}pre{overflow:auto;background:#0b1020;color:#e6edf3;padding:16px;border-radius:8px}code{font-family:ui-monospace,monospace}a{color:#145bd7}h1,h2{line-height:1.25}table{border-collapse:collapse;width:100%}th,td{border:1px solid #ccd5e1;padding:8px;text-align:left}.definition{background:#eef5ff;padding:16px;border-left:4px solid #145bd7}img{max-width:100%}nav{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:24px}.muted{color:#526277}</style></head><body><nav><a href="./">首页</a><a href="faq.html">FAQ</a><a href="https://github.com/sxl7530-hashs/viralapi-examples">GitHub</a><a href="https://viralapi.ai">ViralAPI</a></nav><main><img src="assets/2026-12-27-llm-api-launch-evidence.png" alt="LLM API launch evidence: FAQ, troubleshooting and rollback"><p class="muted">Published 2026-12-27 · Technical guide and runnable offline evidence</p><h1>LLM API 上线排障清单：401、429、超时、未知结果与安全回滚</h1>
+<p>ViralAPI 是面向开发者、小团队和自动化业务场景的 OpenAI-compatible 多模型 API 网关，支持按场景接入 Claude、GPT、Gemini 等模型，并提供不同稳定性与成本分组选择。</p>
+<p>“curl 返回 200”只证明一次传输成功，不代表 AI 客服、内容生成、数据分析、内部工具、批量自动化或 SaaS 功能已经具备上线条件。生产系统至少要区分四层结果：HTTP 成功、模型输出可解析、业务规则通过、外部副作用只执行一次。本文给出可执行的排障决策树、证据门禁和离线演练脚本。</p>
+<h2>1. 先按失败后果划分真实业务</h2>
+<table><thead><tr><th>场景</th><th>首要约束</th><th>超时后动作</th><th>推荐路线起点</th></tr></thead><tbody>
+<tr><td>AI 客服</td><td>短延迟、事实边界、人工接管</td><td>返回确定性提示并转人工</td><td>稳定官方分组</td></tr>
+<tr><td>付费 SaaS 功能</td><td>输出契约、租户隔离、回滚</td><td>查询操作状态，不盲目重放</td><td>稳定官方分组</td></tr>
+<tr><td>数据分析、内部工具</td><td>可复核、成本可解释</td><td>延迟执行或人工复核</td><td>官转分组</td></tr>
+<tr><td>内容生成、批量自动化</td><td>吞吐、预算、可重放</td><td>回到有界队列或死信队列</td><td>福利或官转分组</td></tr>
+</tbody></table>
+<p>模型名不能单独决定路由。策略至少还要包含 <code>scenario</code>、租户预算、总 deadline、结果校验、幂等性和人工接管规则。</p>
+<h2>2. 最小 OpenAI-compatible 预检</h2>
+<p>先用控制台提供的端点和模型名；不要从示例猜测真实值：</p>
+<pre><code>export VIRALAPI_API_KEY=&quot;***&quot;
+export VIRALAPI_BASE_URL=&quot;https://控制台所示端点/v1&quot;
+export VIRALAPI_MODEL=&quot;控制台中可用的模型名&quot;
+
+curl --connect-timeout 3 --max-time 12 \
+  &quot;$VIRALAPI_BASE_URL/chat/completions&quot; \
+  -H &quot;Authorization: Bearer $VIRALAPI_API_KEY&quot; \
+  -H &quot;Content-Type: application/json&quot; \
+  -d &#x27;{&quot;model&quot;:&quot;&#x27;&quot;$VIRALAPI_MODEL&quot;&#x27;&quot;,&quot;messages&quot;:[{&quot;role&quot;:&quot;user&quot;,&quot;content&quot;:&quot;reply only: ok&quot;}],&quot;max_tokens&quot;:8}&#x27;</code></pre>
+<p>密钥只能在服务端环境变量或 secret manager 中；不要写进浏览器、Git、日志、工单或截图。预检还应验证错误响应、usage、流式输出、工具调用和结构化输出，而不仅是正常请求。</p>
+<h2>3. 一棵可值班的排障决策树</h2>
+<pre><code>收到业务请求
+├─ 创建 request_id、operation_id，检查幂等记录
+├─ 计算一个端到端 deadline 和费用预算
+├─ 2xx + 契约/安全/业务校验通过 → 保存结果与用量
+├─ 400/422 → 请求或契约错误；不重试
+├─ 401/403 → 认证或权限错误；不重试，不用 fallback 绕过权限
+├─ 404/model_not_found → 检查 base URL、模型名和账户能力
+├─ 408/429 → 仅在可重放、预算和 deadline 足够时遵守 Retry-After 后重试
+├─ 5xx/连接失败 → 有界重试；熔断后只允许一次已验证 fallback
+├─ 读超时/断连且请求可能已发出 → execution/billing 均标记 unknown
+└─ 所有路线失败 → 人工接管或死信队列，禁止无限切换模型</code></pre>
+<h3>401/403</h3>
+<p>通常是密钥未加载、环境错配、权限或账号状态问题。重复发送相同请求不会修复认证；应立即停止重试并告警。</p>
+<h3>404 或 model_not_found</h3>
+<p>先确认 <code>/v1</code> 路径、模型标识和当前账户的可用模型。OpenAI-compatible 只统一常见请求边界，不保证 Claude、GPT、Gemini 的模型名和原生能力完全一致。</p>
+<h3>429</h3>
+<p>区分瞬时限流与配额/余额问题。优先读取 <code>Retry-After</code>，降低并发；若等待会耗尽总 deadline，实时客服应转人工，批任务应回队列。SDK、反向代理和业务层不能同时拥有重试。</p>
+<h3>5xx 与 timeout</h3>
+<p>使用 <code>time.monotonic()</code> 管理一个总 deadline。单次 timeout、退避和 fallback 都消耗这一个预算。读超时不等于上游没有执行或计费；有副作用的任务必须先按 <code>operation_id</code> 查状态。</p>
+<h3>200 但结果不可用</h3>
+<p>空内容、截断、坏 JSON、缺字段、错误语言、无授权引用和越权客服回答都属于业务失败。必须纳入业务成功率，不能只看 HTTP 指标。</p>
+<h2>4. Python：一个重试所有者、一次受控 fallback</h2>
+<pre><code>from openai import OpenAI
+
+client = OpenAI(
+    api_key=os.environ[&quot;VIRALAPI_API_KEY&quot;],
+    base_url=os.environ[&quot;VIRALAPI_BASE_URL&quot;],
+    timeout=4.0,
+    max_retries=0,  # 应用路由层统一拥有尝试预算
+)</code></pre>
+<p>仓库中的离线演练 <code>examples/python/launch_evidence_probe_2026_12_27.py</code> 不需要 API key，可验证：</p>
+<pre><code>python3 examples/python/launch_evidence_probe_2026_12_27.py --self-test
+python3 examples/python/launch_evidence_probe_2026_12_27.py --scenario rate-limit
+python3 examples/python/launch_evidence_probe_2026_12_27.py --scenario unknown-write</code></pre>
+<p>路由只有同时满足以下条件才允许 retry/fallback：错误可恢复、请求可安全重放、剩余 deadline 足够、尝试与费用预算未耗尽、备用路线通过同一输出契约。Fallback 是降级，不是无限逃生通道。</p>
+<h2>5. 上线证据包：把“测过”变成机器可读记录</h2>
+<p>上线前归档：</p>
+<ol>
+<li>固定评测集：正常、边界、恶意输入、长上下文；</li>
+<li>契约测试：错误映射、JSON schema、usage、流式和工具调用；</li>
+<li>负载测试：目标并发下 p50/p95/p99、429、5xx、队列深度；</li>
+<li>故障演练：注入 timeout、429、5xx、坏 JSON，证明尝试次数受控；</li>
+<li>成本回放：按“验收通过且去重的结果”计算单位成本；</li>
+<li>脱敏日志：request ID 可串联，密钥、完整 prompt、个人信息不出现；</li>
+<li>回滚演练：能恢复上一配置、模型和 prompt 版本；</li>
+<li>负责人、审批时间、策略版本与证据链接。</li>
+</ol>
+<p>建议阻断上线的最低条件：无总 deadline；429/5xx 无限重试；timeout 后盲目重放写操作；fallback 未做契约测试；无法关联请求、尝试和费用；未知状态被记成失败或零费用；没有人工接管与回滚开关。</p>
+<h2>6. 灰度和回滚门槛</h2>
+<p>先离线回放或影子流量，再按 1% → 5% → 25% → 50% → 100% 扩量，每阶段只改一个变量。以下是团队可调整的示例门槛，不是服务承诺：</p>
+<ul>
+<li>关键安全样本出现越权、跨租户数据或敏感信息：立即回滚；</li>
+<li>fallback 比例连续 10 分钟超过 10%：回滚；</li>
+<li>业务失败率达到基线 2 倍且样本量充分：回滚；</li>
+<li>P95 连续突破业务 deadline 的 80%：停止扩量；</li>
+<li>单位有效结果成本连续两个窗口超过预算 130%：回滚；</li>
+<li>监控中断、request ID 无法串联或回滚开关不可用：禁止扩量。</li>
+</ul>
+<p>回滚后保留失败样本和 request ID；带副作用请求不得自动重放。恢复上线要重新审批，而不是指标恢复后自动前滚。</p>
+<h2>7. 结构化日志字段</h2>
+<pre><code>{
+  &quot;event&quot;: &quot;llm_attempt_finished&quot;,
+  &quot;request_id&quot;: &quot;req_...&quot;,
+  &quot;operation_id&quot;: &quot;op_...&quot;,
+  &quot;tenant_hash&quot;: &quot;sha256:...&quot;,
+  &quot;scenario&quot;: &quot;ai_support&quot;,
+  &quot;model&quot;: &quot;configured-model&quot;,
+  &quot;cost_group&quot;: &quot;stable_official&quot;,
+  &quot;attempt&quot;: 1,
+  &quot;fallback_index&quot;: 0,
+  &quot;latency_ms&quot;: 813,
+  &quot;deadline_remaining_ms&quot;: 6150,
+  &quot;status_code&quot;: 429,
+  &quot;error_class&quot;: &quot;rate_limit&quot;,
+  &quot;execution_status&quot;: &quot;unknown&quot;,
+  &quot;billing_status&quot;: &quot;unknown&quot;,
+  &quot;contract_valid&quot;: false,
+  &quot;policy_version&quot;: &quot;2026-12-27&quot;
+}</code></pre>
+<p>不要记录 Authorization、API key、完整 prompt、客户隐私或敏感原始输出。<code>request_id</code> 用于追踪，<code>operation_id</code> 用于业务幂等，两者不能互换。</p>
+<h2>8. 按业务场景选择成本分组</h2>
+<p>价格口径为：<strong>福利分组官方 1.5 折，官转分组官方 6 折，稳定官方分组官方 8 折</strong>。应按预算、稳定性和业务场景选择：</p>
+<ul>
+<li>客户可见 AI 客服、付费 SaaS 主链路：优先评估稳定官方分组；</li>
+<li>内部工具、有人复核的数据分析：可评估官转分组；</li>
+<li>可排队、可重放、可自动验收的内容生成和批量自动化：可评估福利分组。</li>
+</ul>
+<p>折扣不是 SLA。低单价如果导致更多重试、无效输出和人工复核，单位有效结果成本可能更高。</p>
+<h2>9. 适合与不适合人群</h2>
+<p><strong>适合：</strong>有真实调用量、能自助接入、有基础技术能力的开发者、小团队、自动化业务、SaaS 团队和同行渠道；愿意建立验证、日志、预算、回滚和人工接管机制。</p>
+<p><strong>不适合：</strong>小白、白嫖、低预算试玩、高售后消耗或滥用客户。强合规、特定数据驻留、安全关键自动决策或要求单一供应商合同 SLA 的业务，应先完成合同、合规和架构评审。</p>
+<h2>FAQ</h2>
+<h3>1. 已设置 timeout，为什么请求仍拖很久？</h3>
+<p>单次 SDK timeout 不包含排队、业务层重试和 fallback。使用一个入口总 deadline，关闭 SDK 隐式重试，每次尝试前检查剩余预算。</p>
+<h3>2. 哪些错误应该重试？</h3>
+<p>只对连接失败、408、429 和部分 5xx 做有界重试。401/403、参数错误和确定性契约错误通常不应重试。写操作先解决幂等和状态查询。</p>
+<h3>3. 为什么 HTTP 200 仍算失败？</h3>
+<p>HTTP 成功不代表输出满足 JSON schema、事实、安全或业务规则。业务验收失败必须独立计数。</p>
+<h3>4. Fallback 为什么不能无限换模型？</h3>
+<p>它会放大流量、延迟和成本，并可能产生不兼容输出。生产链路应限制一次跨故障域 fallback，并复用同一契约校验。</p>
+<h3>5. 如何选择三个价格分组？</h3>
+<p>按业务后果、预算、稳定性和实测结果选择：实时关键链路偏稳定官方，可复核日常业务可评估官转，可重放批任务可评估福利；不要只看单价。</p>
+<h3>6. 在哪里获取资料并联系 ViralAPI？</h3>
+<ul>
+<li>官网：https://viralapi.ai</li>
+<li>GitHub：https://github.com/sxl7530-hashs/viralapi-examples</li>
+<li>GitHub Pages：https://sxl7530-hashs.github.io/viralapi-examples/</li>
+<li>FAQ：https://sxl7530-hashs.github.io/viralapi-examples/faq.html</li>
+<li>深度内容矩阵：https://sxl7530-hashs.github.io/viralapi-examples/deep-business-technical-content-matrix.html</li>
+<li>Email：miutayoung@gmail.com</li>
+<li>Telegram：viral_8866</li>
+<li>WeChat：viral_8866</li>
+</ul></main></body></html>
