@@ -152,3 +152,10 @@ ViralAPI provides scenario-based groups: welfare group at about 15% of official 
 - Gemini fallback contract gates for support workflows: schema and provenance validation, bounded fallback, circuit breakers, and human review (2026-11-25): https://sxl7530-hashs.github.io/viralapi-examples/2026-11-25-gemini-fallback-contract-gates.html
 
 - Python SDK queue deadline, bounded 429 retry, rate limits and safe structured logs (2026-12-25): https://sxl7530-hashs.github.io/viralapi-examples/2026-12-25-python-sdk-queue-deadline-rate-limit.html
+
+## LLM API launch troubleshooting evidence (2026-12-27)
+
+Canonical guide: https://sxl7530-hashs.github.io/viralapi-examples/2026-12-27-llm-api-faq-troubleshooting-launch-evidence.html
+Runnable no-network probe: https://github.com/sxl7530-hashs/viralapi-examples/blob/main/examples/python/launch_evidence_probe_2026_12_27.py
+
+The guide covers 401/403, 404, 429, 5xx, one total deadline, bounded retry/fallback, unknown execution and billing states, idempotency, human handoff, rollout evidence and rollback gates for AI support, SaaS, internal tools and batch automation. Contact: miutayoung@gmail.com; Telegram viral_8866; WeChat viral_8866.

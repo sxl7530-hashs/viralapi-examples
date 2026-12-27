@@ -102,3 +102,7 @@ Keep API keys in environment variables, set finite SDK timeouts, retry only idem
 ## Python SDK 如何让排队、429 重试与调用共享总超时？
 
 在业务入口建立绝对 deadline，让 semaphore/队列等待、单次调用、Retry-After、结果验证和响应写回都消耗剩余预算；关闭 SDK 隐式重试，只由业务路由层控制一次有界重试。参阅 [Python SDK 队列 Deadline、429 退避与结构化日志](https://sxl7530-hashs.github.io/viralapi-examples/2026-12-25-python-sdk-queue-deadline-rate-limit.html)。
+
+## LLM API 超时后为何不能直接重试写操作？
+
+读超时只代表客户端没有及时收到响应，上游可能已经执行并计费。将执行状态和计费状态标记为 unknown，先按 operation ID 对账；参阅 [LLM API 上线排障与证据门禁](2026-12-27-llm-api-faq-troubleshooting-launch-evidence.md)。

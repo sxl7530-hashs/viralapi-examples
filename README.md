@@ -40,6 +40,8 @@ You can find the correct endpoint and API key in the ViralAPI website/dashboard 
 
 ## Business scenarios
 
+- [LLM API FAQ, troubleshooting, launch evidence and rollback checklist (2026-12-27)](docs/2026-12-27-llm-api-faq-troubleshooting-launch-evidence.md)
+
 - [Gemini loss-budget fallback: deadline, retry budget, circuit breaker, and idempotency (2026-11-11)](docs/2026-11-11-gemini-loss-budget-fallback.md)
 - [LLM API cost routing by business scenario: budget admission, bounded fallback, and group selection (2026-10-02)](docs/2026-10-02-llm-api-cost-routing-business-scenarios.md)
 - [Claude API cross-region OpenAI-compatible contract: timeout, fallback, cost routing, and rollback](docs/2026-09-28-claude-cross-region-openai-compatible-contract.md)
@@ -54,6 +56,9 @@ You can find the correct endpoint and API key in the ViralAPI website/dashboard 
 - [Small-team multi-model API gateway architecture: tenant routing, fallback, and observability](docs/2026-08-18-small-team-multimodel-api-gateway-architecture.md)
 
 ## Examples
+
+- [Offline LLM launch evidence probe: auth stop, bounded fallback, unknown write reconciliation](examples/python/launch_evidence_probe_2026_12_27.py)
+- [Machine-readable launch routing and rollback policy](examples/config/llm-api-launch-policy-2026-12-27.json)
 
 - [No-network Gemini loss-budget state machine](examples/python/gemini_loss_budget_state_machine.py)
 - [Offline scenario cost-routing policy preview](examples/python/cost_routing_scenario_2026_10_02.py)

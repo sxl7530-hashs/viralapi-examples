@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "policyVersion": "2026-12-27",
+  "description": "Example launch policy; tune from measured business SLOs, not a service promise.",
+  "global": {
+    "totalDeadlineMs": 8000,
+    "maxAttempts": 2,
+    "maxFallbacks": 1,
+    "retryOwner": "application-router",
+    "unknownOutcome": "NEEDS_RECONCILIATION"
+  },
+  "retry": {
+    "statusCodes": [
+      408,
+      429,
+      500,
+      502,
+      503,
+      504
+    ],
+    "respectRetryAfter": true,
+    "nonRetryableStatusCodes": [
+      400,
+      401,
+      403,
+      404,
+      422
+    ],
+    "requireIdempotency": true
+  },
+  "scenarios": {
+    "ai_support": {
+      "preferredGroup": "stable_official",
+      "humanHandoff": true,
+      "sideEffectPolicy": "reconcile-before-replay"
+    },
+    "saas_feature": {
+      "preferredGroup": "stable_official",
+      "humanHandoff": true,
+      "sideEffectPolicy": "operation-id-required"
+    },
+    "internal_analytics": {
+      "preferredGroup": "official_transfer",
+      "humanHandoff": true,
+      "sideEffectPolicy": "reviewable"
+    },
+    "batch_content": {
+      "preferredGroup": "benefit_or_official_transfer",
+      "humanHandoff": false,
+      "sideEffectPolicy": "bounded-queue-and-dlq"
+    }
+  },
+  "rollbackGates": {
+    "criticalSafetyViolations": 0,
+    "fallbackRatioMax": 0.1,
+    "businessFailureVsBaselineMax": 2.0,
+    "p95DeadlineRatioMax": 0.8,
+    "effectiveUnitCostBudgetRatioMax": 1.3
+  },
+  "logFields": [
+    "request_id",
+    "operation_id",
+    "tenant_hash",
+    "scenario",
+    "model",
+    "cost_group",
+    "attempt",
+    "fallback_index",
+    "latency_ms",
+    "deadline_remaining_ms",
+    "status_code",
+    "error_class",
+    "execution_status",
+    "billing_status",
+    "contract_valid",
+    "policy_version"
+  ]
+}
